@@ -14,7 +14,7 @@ Two distinct failure modes were reproduced and verified in `springboot-appsec-bl
 
 * **Node Z2 — Broad `permitAll()` matcher shadowing (`SecurityFilterChain` first-match-wins):** Spring Security evaluates `requestMatchers` rules in declaration order. Placing `.requestMatchers("/actuator/**").permitAll()` before `.requestMatchers("/actuator/env").hasRole("ADMIN")` causes the broad rule to match first, letting unauthenticated requests bypass the security filter before reaching handler dispatch.
 
-```
+```mermaid
 flowchart TD
     A["Client Request"] --> B{"API Gateway / Proxy (Z1 - unverified)"}
     B --> C["Authentication Filter (JWT + TenantFilter)"]
