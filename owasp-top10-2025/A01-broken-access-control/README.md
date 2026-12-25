@@ -14,7 +14,7 @@ Two distinct failure modes were reproduced and verified in `springboot-appsec-bl
 
 * **Node Z2 — Broad `permitAll()` matcher shadowing (`SecurityFilterChain` first-match-wins):** Spring Security evaluates `requestMatchers` rules in declaration order. Placing `.requestMatchers("/actuator/**").permitAll()` before `.requestMatchers("/actuator/env").hasRole("ADMIN")` causes the broad rule to match first, letting unauthenticated requests bypass the security filter before reaching handler dispatch.
 
-```mermaid
+```
 flowchart TD
     A["Client Request"] --> B{"API Gateway / Proxy (Z1 - unverified)"}
     B --> C["Authentication Filter (JWT + TenantFilter)"]
@@ -233,15 +233,15 @@ EOF
 
 * **Static inventory (`alams3c code inventory`):** parses `52` Java source files (`53` types, `155` methods, `25` constructors, `89` fields, `250` annotations, `0` diagnostics) into `0700`/`0600` reports (`diagnostics.json`, `inventory.json`, `inventory.md`). Triage found `16` controller endpoints: `AuthController.login()` (`[REVIEW!]`, expected public), `InvoiceController` (`7/7 [OK]`), and `UserController` (`8/8 [OK]`).
 
-* **Observed `alams3c 1.0.0` limitations (real tooling gaps):**
+* **Observed `alams3c 1.0.0` limitations (initial run → resolved in same-day patch):**
 
-  * `AUTHZ-001` remediation contains a spacing typo: `"Do notrely on unguessable IDs."`
+  * **Fixed (`AuthzMatrixChecker.java`):** `AUTHZ-001` now tests both directions (`A->B` and `B->A`), records resolved IDs (`GET /api/invoices/2 (B -> A)` and `GET /api/invoices/4 (A -> B)`), and fixed the `"Do notrely"` spacing typo.
 
-  * `AUTHZ-001` logs template `{id}` in `evidence.request` rather than the resolved ID (`2`), and reports a one-way `B->A` check.
+  * **Fixed (`SensitivePathChecker.java`):** `web.exposure` now maps findings to `A02:2025` (Security Misconfiguration) with consistent English output.
 
-  * `web.exposure` mixes Indonesian messages and tags findings as `A05:2021` (which shifted to `A02:2025` Security Misconfiguration in OWASP Top 10:2025).
+  * **Fixed (`JavaAstExtractor.java`, `InventoryMarkdownWriter.java`):** `code inventory` now populates annotation `qualifiedName` from qualified syntax or explicit imports (remaining unqualified only when unresolvable syntactically) and notes security annotations are metadata, not proof of effective authorization.
 
-  * `code inventory` leaves annotation `qualifiedName` empty (syntactic AST parsing without symbol resolution).
+  * *Minor cosmetic note:* `web.exposure` summary reads `"1 hosts checked"` (singular/plural formatting).
 
   * **Key insight:** `InvoiceController.getInvoiceById()` (`L54`) stayed `[OK]` in static triage even on `vuln/a01-bac-lab` because `@PreAuthorize` remained present while the ownership bypass lived in `InvoiceService`. Static inventory alone cannot catch Z3.
 

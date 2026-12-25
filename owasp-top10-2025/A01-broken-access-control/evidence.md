@@ -281,12 +281,27 @@ Controller endpoint `@PreAuthorize` triage output (Python script against `invent
 
 ## 6. Observed Tooling Notes (`alams3c 1.0.0`)
 
-* `AUTHZ-001` remediation text typo: `"Do notrely on unguessable IDs."`
+* **Fixed (post-patch verified):** `AUTHZ-001` remediation text typo (`"Do notrely"`) reported resolved by user after inspecting initial re-run output.
 
-* `AUTHZ-001` `evidence.request` records template path (`GET /api/invoices/{id} (IDs from template)`) instead of resolved ID (`2`), and reports one-way `B->A` comparison.
+* **Fixed (post-patch verified):** `AUTHZ-001` now tests both `B->A` and `A->B`, reporting resolved IDs (`GET /api/invoices/2 (B -> A)` and `GET /api/invoices/4 (A -> B)`) and all four hashes in `evidence.response`.
 
-* `web.exposure` mixes Indonesian messages with English headers and maps findings to `A05:2021` (OWASP Top 10:2025 remap: `A02:2025` Security Misconfiguration).
+* **Fixed (post-patch verified):** `web.exposure` maps `EXP-ACT-INDEX` and `EXP-API-DOCS-V3` to `A02:2025` with consistent English output (`"Content validation matched"`). Minor cosmetic note: `"1 hosts checked"`.
 
-* `code inventory` records `qualifiedName: ""` on annotation entries (syntactic parse without symbol resolution).
+* **Fixed (post-patch verified):** `code inventory` populates `qualifiedName` from qualified syntax or explicit imports (e.g., `org.springframework.boot.autoconfigure.SpringBootApplication`, `org.springframework.data.web.config.EnableSpringDataWebSupport`).
 
 * Static `@PreAuthorize` check marked `InvoiceController.getInvoiceById()` (`L54`) as `[OK]` even when `InvoiceService.getInvoiceById()` bypassed ownership/tenant filtering — confirming static inventory must be paired with dynamic 2-account authorization checks.
+
+## 7. Post-Patch `alams3c` Re-Verification (`2026-12-25`)
+
+Runs executed after patching `AuthzMatrixChecker.java`, `SensitivePathChecker.java`, `JavaAstExtractor.java`, and `InventoryMarkdownWriter.java`:
+
+- **`web.authz` (`workspace/a01-before-update/findings-web.authz.json`):**
+  - `SUCCESS` — `1 operations tested, 2 candidate findings (HIGH: 2, 160 ms)`
+  - Finding 1: `GET /api/invoices/2 (B -> A)` (`A->A: 200, 309 chars, sha256:6a54aafe`; `B->B: 200, 288 chars, sha256:3926b37a`; `A->B: 200, 288 chars, sha256:3926b37a`; `B->A: 200, 309 chars, sha256:6a54aafe`)
+  - Finding 2: `GET /api/invoices/4 (A -> B)` (same 4-check response block)
+- **`web.exposure` (`workspace/a01-before-update/findings-web.exposure.json`):**
+  - `SUCCESS` — `1 hosts checked (34 paths per host), 2 findings (MEDIUM: 1, LOW: 1, 4,831 ms)`
+  - Both `EXP-ACT-INDEX` and `EXP-API-DOCS-V3` tagged `"category" : "A02:2025"` with English descriptions and `"Content validation matched"`.
+- **`code inventory` (`workspace/a01-inventory-update/code-inventory/20261225-130619/inventory.md`):**
+  - `52` source files, `53` types, `155` methods, `25` constructors, `89` fields, `250` annotation usages, `0` diagnostics
+  - Verified resolved annotation names in `inventory.md`: `org.springframework.boot.autoconfigure.SpringBootApplication`, `org.springframework.data.web.config.EnableSpringDataWebSupport`.
