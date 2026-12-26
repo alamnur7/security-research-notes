@@ -278,8 +278,7 @@ Controller endpoint `@PreAuthorize` triage output (Python script against `invent
   [OK] L100 deleteUser()  annotations=['DeleteMapping', 'PreAuthorize']
 
 ```
-
-## 6. Observed Tooling Notes (`alams3c 1.0.0`)
+## 7. Observed Tooling Notes (`alams3c 1.0.0`)
 
 * **Fixed (post-patch verified):** `AUTHZ-001` remediation text typo (`"Do notrely"`) reported resolved by user after inspecting initial re-run output.
 
@@ -291,7 +290,7 @@ Controller endpoint `@PreAuthorize` triage output (Python script against `invent
 
 * Static `@PreAuthorize` check marked `InvoiceController.getInvoiceById()` (`L54`) as `[OK]` even when `InvoiceService.getInvoiceById()` bypassed ownership/tenant filtering — confirming static inventory must be paired with dynamic 2-account authorization checks.
 
-## 7. Post-Patch `alams3c` Re-Verification (`2026-12-25`)
+## 8. Post-Patch `alams3c` Re-Verification (`2026-12-25`)
 
 Runs executed after patching `AuthzMatrixChecker.java`, `SensitivePathChecker.java`, `JavaAstExtractor.java`, and `InventoryMarkdownWriter.java`:
 
