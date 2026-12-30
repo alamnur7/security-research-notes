@@ -1,0 +1,109 @@
+name: Verify Research Notes
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate structure, deep-note sections, links, and secret hygiene
+        run: |
+          python3 - << 'EOF'
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          # 1. Required repository-level files
+          required_root = [
+              "README.md",
+              "DISCLAIMER.md",
+              "ATTRIBUTION.md",
+              "LICENSE",
+              "docs/RUBRIC.md",
+              "docs/EVIDENCE-MANIFEST.md",
+              "artifacts/README.md",
+          ]
+          for rel in required_root:
+              if not (root / rel).is_file():
+                  errors.append(f"Missing required root file: {rel}")
+
+          # 2. Every OWASP topic directory must have README.md and evidence.md
+          topic_dirs = []
+          for base in ("owasp-top10-2025", "owasp-api-top10-2023"):
+              base_path = root / base
+              if not base_path.is_dir():
+                  continue
+              for child in sorted(base_path.iterdir()):
+                  if child.is_dir():
+                      topic_dirs.append(child)
+                      for fname in ("README.md", "evidence.md"):
+                          if not (child / fname).is_file():
+                              errors.append(f"Missing {child / fname}")
+
+          # 3. L3/L4 README.md files must include all 11 numbered deep-note sections
+          for tdir in topic_dirs:
+              readme = tdir / "README.md"
+              if not readme.is_file():
+                  continue
+              text = readme.read_text(encoding="utf-8")
+              if re.search(r">\s*Level:\s*L[34]\b", text):
+                  for num in range(1, 12):
+                      if not re.search(rf"^##\s+{num}\.\s+", text, re.MULTILINE):
+                          errors.append(f"{readme}: missing section '## {num}.'")
+
+          # 4. Check relative Markdown links & forbid search-wrapped local links
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          for md in sorted(root.rglob("*.md")):
+              text = md.read_text(encoding="utf-8")
+              if "https://www.google.com/search?q=" in text:
+                  errors.append(f"{md}: contains wrapped google.com/search?q= link")
+              for target in link_re.findall(text):
+                  clean = target.strip().split("#")[0]
+                  if not clean or clean.startswith(("http://", "https://", "mailto:")):
+                      continue
+                  resolved = (md.parent / clean).resolve()
+                  if not resolved.exists():
+                      errors.append(f"{md}: broken relative link -> {target}")
+
+          # 5. Basic secret hygiene scan across tracked Markdown/YAML/JSON
+          secret_patterns = [
+              ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+              ("aws_access_key", re.compile(r"AKIA[0-9A-Z]{16}")),
+              ("raw_jwt", re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
+          ]
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or ".git" in path.parts:
+                  continue
+              if path.suffix.lower() not in {".md", ".yml", ".yaml", ".json", ".txt"}:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for label, pat in secret_patterns:
+                  if pat.search(text):
+                      errors.append(f"{path}: potential secret pattern ({label})")
+
+          if errors:
+              print("Validation failed:")
+              for err in errors:
+                  print(f"  - {err}")
+              sys.exit(1)
+
+          print(f"Validation passed ({len(topic_dirs)} topic folders checked).")
+          EOF
