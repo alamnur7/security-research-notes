@@ -295,4 +295,4 @@ EOF
 
 * Related repositories: `springboot-appsec-blueprint` (branches `main` and `vuln/a01-bac-lab`) and `alams3c` `1.0.0` (`io.github.alamnur7.alams3c`)
 
-* **License:** Documentation and research notes under Creative Commons Attribution 4.0 International (CC BY 4.0); code snippets under MIT License. See [../../LICENSE](https://www.google.com/search?q=..%2F..%2FLICENSE).
+* **License:** Documentation and research notes under Creative Commons Attribution 4.0 International (CC BY 4.0); code snippets under MIT License. See [../../LICENSE](../../LICENSE).

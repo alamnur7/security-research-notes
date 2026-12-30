@@ -171,4 +171,4 @@ docker exec -i pg-dev psql -U postgres -d appsec \
 
 - OWASP API Security Top 10:2023 — API3:2023 Broken Object Property Level Authorization: `https://api-security.owasp.org/editions/2023/en/0x11-t10/`
 - Related repositories: `springboot-appsec-blueprint` (`main` and `vuln/api3-bopla-lab`) and `alams3c` `1.0.0` (`io.github.alamnur7.alams3c`)
-- **License:** Documentation and research notes under Creative Commons Attribution 4.0 International (CC BY 4.0); code snippets under MIT License. See [../../LICENSE](https://www.google.com/search?q=..%2F..%2FLICENSE).
+- **License:** Documentation and research notes under Creative Commons Attribution 4.0 International (CC BY 4.0); code snippets under MIT License. See [../../LICENSE](../../LICENSE).
