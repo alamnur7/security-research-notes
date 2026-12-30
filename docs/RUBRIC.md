@@ -14,4 +14,4 @@ Every topic in `README.md` starts at `roadmap` and moves up only when every crit
 1. **One technical claim = one piece of evidence** recorded in `evidence.md`.
 2. **Exact claim boundaries:** State what a test *actually* proves (for example, CORS reflection headers on a `401` response vs. authenticated browser exfiltration, or a latent non-reachable CVE vs. an exploitable path).
 3. **No fabricated data or real secrets:** Never record real passwords, `.env` values, private keys, or full live JWTs. Redact tokens and keep only synthetic test accounts.
-4. **Companion repo traceability:** Record branch names and commit SHAs in [EVIDENCE-MANIFEST.md](https://www.google.com/search?q=EVIDENCE-MANIFEST.md).
+4. **Companion repo traceability:** Record branch names and commit SHAs in [EVIDENCE-MANIFEST.md](EVIDENCE-MANIFEST.md).

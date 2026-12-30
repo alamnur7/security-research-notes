@@ -137,3 +137,7 @@ See [evidence.md](evidence.md) for exact HTTP responses, `traceId` values, and s
 
 - OWASP API Security Top 10:2023 — API5:2023 Broken Function Level Authorization: `https://api-security.owasp.org/editions/2023/en/0x11-t10/`
 - Spring Security Method Security (`@PreAuthorize`): standard Spring Security documentation (`unverified` live URL in this note).
+
+## 11. License
+
+CC BY 4.0, see [LICENSE](../../LICENSE).
