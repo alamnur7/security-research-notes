@@ -24,7 +24,7 @@ uh
 | A06:2025 | Insecure Design | L2 | L3 | verified (`BEFORE` & `AFTER`: `29/29`, live `200`/`409`) | [README](owasp-top10-2025/A06-insecure-design/README.md), [evidence](owasp-top10-2025/A06-insecure-design/evidence.md) | 
 | A07:2025 | Authentication Failures | L2 | L3 | verified (`BEFORE` & `AFTER`: `CWE-1464`, `JWT-007`) | [README](owasp-top10-2025/A07-authentication-failures/README.md), [evidence](owasp-top10-2025/A07-authentication-failures/evidence.md) | 
 | A08:2025 | Software and Data Integrity Failures | L2 | roadmap | unverified | \- | 
-| A09:2025 | Logging and Alerting Failures | L3 | roadmap | unverified | \- | 
+| A09:2025 | Logging and Alerting Failures | L3 | L3 | verified (`CWE-117`, `CWE-778`, bearer noise fixed, `29/29`) | [README](owasp-top10-2025/A09-security-logging-and-alerting-failures/README.md), [evidence](owasp-top10-2025/A09-security-logging-and-alerting-failures/evidence.md) | 
 | A10:2025 | Mishandling of Exceptional Conditions | L3 | L3 | verified (`33/33`, `code.sast` `2` → `0` findings) | [README](owasp-top10-2025/A10-mishandling-of-exceptional-conditions/README.md), [evidence](owasp-top10-2025/A10-mishandling-of-exceptional-conditions/evidence.md) |  
 
 ## Progress — OWASP API Security Top 10:2023
