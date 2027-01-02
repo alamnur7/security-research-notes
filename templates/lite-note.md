@@ -1,6 +1,6 @@
 # [Code] [Risk Name]
 
-## Core idea (in my own words)
+## Core idea
 
 ## Code example
 
