@@ -34,7 +34,7 @@ uh
 | API1:2023 | Broken Object Level Authorization (BOLA) | L3 | roadmap | unverified | \- | 
 | API2:2023 | Broken Authentication | L2 | L3 | covered by `A07:2025` (`BEFORE` & `AFTER`) | [README](owasp-top10-2025/A07-authentication-failures/README.md), [evidence](owasp-top10-2025/A07-authentication-failures/evidence.md) | 
 | API3:2023 | Broken Object Property Level Authorization | L3 | L3 | verified (write-side) / partial | [README](owasp-api-top10-2023/API3_broken_object_property_level_authorization_bopla/README.md), [evidence](owasp-api-top10-2023/API3_broken_object_property_level_authorization_bopla/evidence.md) | 
-| API4:2023 | Unrestricted Resource Consumption | L2 | roadmap | unverified | \- | 
+| API4:2023 | Unrestricted Resource Consumption | L2 | L2 | verified (`BEFORE` & `AFTER`: `33/33`, inventory `42` → `40`) | [README](owasp-api-top10-2023/API4-unrestricted-resource-consumption/README.md), [evidence](owasp-api-top10-2023/API4-unrestricted-resource-consumption/evidence.md) | 
 | API5:2023 | Broken Function Level Authorization (BFLA) | L3 | L3 | verified (`BEFORE` & `AFTER`) | [README](owasp-api-top10-2023/API5-bfla/README.md), [evidence](owasp-api-top10-2023/API5-bfla/evidence.md) | 
 | API6:2023 | Unrestricted Access to Sensitive Business Flows | L2 | roadmap | unverified | \- | 
 | API7:2023 | Server Side Request Forgery (SSRF) | L2 | roadmap | unverified | \- | 
