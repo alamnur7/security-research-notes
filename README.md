@@ -39,7 +39,7 @@ uh
 | API6:2023 | Unrestricted Access to Sensitive Business Flows | L2 | L2 | verified (static inventory: `7` queries, `136` matches) | [README](owasp-api-top10-2023/API6-unrestricted-access-to-sensitive-business-flows/README.md), [evidence](owasp-api-top10-2023/API6-unrestricted-access-to-sensitive-business-flows/evidence.md) | 
 | API7:2023 | Server Side Request Forgery (SSRF) | L2 | L3 | verified (`main`: `0` sinks; `vuln/api7-ssrf`: `CWE-918` + `OutboundUrlPolicyTest`) | [README](owasp-api-top10-2023/API7-ssrf/README.md), [evidence](owasp-api-top10-2023/API7-ssrf/evidence.md) | 
 | API8:2023 | Security Misconfiguration | L2 | L3 | covered by `A02:2025` (`BEFORE` & `AFTER`) | [README](owasp-top10-2025/A02-security-misconfiguration/README.md), [evidence](owasp-top10-2025/A02-security-misconfiguration/evidence.md) | 
-| API9:2023 | Improper Inventory Management | L2 | roadmap | unverified | \- | 
+| API9:2023 | Improper Inventory Management | L2 | L2 | verified (static inventory: `21` routes, `12` queries / `277` matches; lab spec drift documented) | [README](owasp-api-top10-2023/API9-improper-inventory-management/README.md), [evidence](owasp-api-top10-2023/API9-improper-inventory-management/evidence.md) |  
 | API10:2023 | Unsafe Consumption of APIs | L2 | roadmap | unverified | \- | 
 
 ## Running the labs
