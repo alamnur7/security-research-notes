@@ -3,7 +3,7 @@
 **Maturity level:** `L2` (static route/config inventory reconciliation and documentation-drift audit; no application code modified in this pass).
 **Evidence log:** [evidence.md](evidence.md)
 
-## Core idea (in my own words)
+## Core idea
 
 API9:2023 occurs when an organization exposes API hosts, versions, debug routes, or undocumented endpoints that are missing from its maintained inventory, or when API documentation drifts from what actually runs in production. Shadow, zombie, and orphaned endpoints frequently bypass updated security controls, monitoring, or deprecation workflows. For a single-service Spring Boot lab, preventing API9:2023 means reconciling every mapped controller route against security rules, environment profiles, and OpenAPI specifications, keeping documentation and operational endpoints disabled by default outside development, and documenting ownership and lifecycle boundaries honestly.
 

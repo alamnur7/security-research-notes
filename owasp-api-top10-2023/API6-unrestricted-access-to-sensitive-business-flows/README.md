@@ -3,7 +3,7 @@
 **Maturity level:** `L2` (static flow inventory and gap triage via `alams3c code inventory`; no code changes required for this pass).
 **Evidence log:** [evidence.md](evidence.md)
 
-## Core idea (in my own words)
+## Core idea
 
 API6:2023 occurs when legitimate, authenticated, schema-valid API calls can be automated or repeated in ways that violate business intent—such as credential brute-forcing, duplicate state transitions, or bypassing multi-step workflow rules. Unlike `API4:2023` (which protects CPU, memory, and database capacity), `API6:2023` protects business invariants through server-side eligibility checks, state transitions, database uniqueness constraints, locking, idempotency, and entity-based velocity limits.
 

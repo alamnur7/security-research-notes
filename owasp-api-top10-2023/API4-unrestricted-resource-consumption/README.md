@@ -3,7 +3,7 @@
 **Maturity level:** `L2` (baseline controls audited, three concrete gaps fixed and re-verified with `alams3c code inventory` and `mvn test`).
 **Evidence log:** [evidence.md](evidence.md)
 
-## Core idea (in my own words)
+## Core idea
 
 API4:2023 happens when an API lets clients trigger unbounded CPU, memory, database, storage, or request volume without caps, eviction, or server-side aggregation. Even when basic rate limiting and pagination properties exist, a single unpaged service method (`Pageable.unpaged()`) or an unbounded in-memory rate-limit map (`ConcurrentHashMap` with no eviction) can exhaust heap or database resources under heavy traffic or large datasets.
 
