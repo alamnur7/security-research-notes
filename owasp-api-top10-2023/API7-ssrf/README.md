@@ -67,7 +67,7 @@ Initially I expected adding `OutboundUrlPolicy.validate(...)` before `httpClient
 
 ## 11. References and license
 
-* [OWASP API Security Top 10:2023 — API7: Server Side Request Forgery](https://www.google.com/search?q=https%3A%2F%2Fapi-security.owasp.org%2Feditions%2F2023%2Fen%2F0xa7-server-side-request-forgery%2F)
-* [OWASP SSRF Prevention Cheat Sheet](https://www.google.com/search?q=https%3A%2F%2Fcheatsheetseries.owasp.org%2Fcheatsheets%2FServer_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
-* [MITRE CWE-918: Server-Side Request Forgery](https://www.google.com/search?q=https%3A%2F%2Fcwe.mitre.org%2Fdata%2Fdefinitions%2F918.html)
+* [OWASP API Security Top 10:2023 — API7: Server Side Request Forgery](https%3A%2F%2Fapi-security.owasp.org%2Feditions%2F2023%2Fen%2F0xa7-server-side-request-forgery%2F)
+* [OWASP SSRF Prevention Cheat Sheet](https%3A%2F%2Fcheatsheetseries.owasp.org%2Fcheatsheets%2FServer_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+* [MITRE CWE-918: Server-Side Request Forgery](https%3A%2F%2Fcwe.mitre.org%2Fdata%2Fdefinitions%2F918.html)
 * License: documentation under CC BY 4.0; code/rules under MIT (see root `LICENSE`).
